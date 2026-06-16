@@ -1,0 +1,90 @@
+CREATE TABLE agendaberita (
+    id INTEGER PRIMARY KEY,
+    tipe VARCHAR,
+    judul VARCHAR,
+    gambar VARCHAR,
+    deskripsi TEXT,
+    tanggal DATE,
+    status VARCHAR,
+    created_at TIMESTAMP WITHOUT TIME ZONE,
+    updated_at TIMESTAMP WITHOUT TIME ZONE
+);
+
+
+CREATE TABLE contacts (
+    id INTEGER PRIMARY KEY,
+    name VARCHAR,
+    email VARCHAR,
+    phone VARCHAR,
+    subject VARCHAR,
+    message TEXT,
+    image VARCHAR,
+    status VARCHAR,
+    notes TEXT,
+    created_at TIMESTAMP WITHOUT TIME ZONE
+);
+
+
+CREATE TABLE formulir_layanan (
+    id_formulir INTEGER PRIMARY KEY,
+    id_layanan INTEGER,
+    nama_file VARCHAR,
+    filename VARCHAR,
+    path_file VARCHAR,
+    ukuran_file BIGINT,
+    tipe_file VARCHAR,
+    dibuat_pada TIMESTAMP WITHOUT TIME ZONE
+);
+
+
+CREATE TABLE kategori_layanan (
+    id_kategori INTEGER PRIMARY KEY,
+    nama_kategori VARCHAR,
+    warna_kategori VARCHAR,
+    dibuat_pada TIMESTAMP WITHOUT TIME ZONE
+);
+
+
+CREATE TABLE layanan_map (
+    id_lama INTEGER,
+    id_baru INTEGER
+);
+
+
+CREATE TABLE layanan_publik (
+    id_layanan INTEGER PRIMARY KEY,
+    id_kategori INTEGER,
+    deskripsi_layanan TEXT,
+    estimasi_waktu VARCHAR,
+    jenis_layanan VARCHAR,
+    status_layanan VARCHAR,
+    dibuat_pada TIMESTAMP WITHOUT TIME ZONE,
+    diubah_pada TIMESTAMP WITHOUT TIME ZONE,
+    jumlah_klik INTEGER,
+    CONSTRAINT fk_layanan_kategori
+        FOREIGN KEY (id_kategori)
+        REFERENCES kategori_layanan(id_kategori)
+);
+
+
+CREATE TABLE mekanisme_layanan (
+    id_mekanisme INTEGER PRIMARY KEY,
+    id_layanan INTEGER,
+    nomor_urutan INTEGER,
+    isi_mekanisme TEXT,
+    tipe VARCHAR,
+    jenis_mekanisme VARCHAR,
+    CONSTRAINT fk_mekanisme_layanan
+        FOREIGN KEY (id_layanan)
+        REFERENCES layanan_publik(id_layanan)
+);
+
+
+CREATE TABLE persyaratan_layanan (
+    id_persyaratan INTEGER PRIMARY KEY,
+    id_layanan INTEGER,
+    isi_persyaratan TEXT,
+    CONSTRAINT fk_persyaratan_layanan
+        FOREIGN KEY (id_layanan)
+        REFERENCES layanan_publik(id_layanan)
+);
